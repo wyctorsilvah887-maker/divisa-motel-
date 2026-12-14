@@ -78,8 +78,35 @@ footer .w{display:grid;gap:8px}
 .flut{position:fixed;z-index:8;right:calc(16px + env(safe-area-inset-right,0px));left:calc(16px + env(safe-area-inset-left,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--verm);border-color:var(--verm);color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 @keyframes sobe{from{opacity:.2;transform:translateY(22px)}to{opacity:1;transform:none}}
 .in{animation:sobe .7s ease both}
+/* animações próprias do Divisa: farol, linha da divisa, seletor e preços */
+.hero .w{position:relative;z-index:1}
+.hero::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:45%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(243,238,250,.11),transparent);transform:translateX(-140%) skewX(-18deg);animation:farol 1.8s ease-in-out .3s both}
+@keyframes farol{to{transform:translateX(340%) skewX(-18deg)}}
+.divisa::before{animation:traca 1.1s ease-out .5s both}
+@keyframes traca{from{clip-path:inset(0 -20px 100% -20px)}to{clip-path:inset(0 -20px 0 -20px)}}
+.divisa span:first-child{animation:pb .8s ease-out 1.1s both}
+.divisa span:last-child{animation:pe .8s ease-out 1.1s both}
+@keyframes pb{from{opacity:0;transform:translateX(-30px)}}
+@keyframes pe{from{opacity:0;transform:translateX(30px)}}
+.hero-in>div:first-child>*{animation:entra .7s ease-out both}
+.hero-in .sub{animation-delay:.15s}
+.hero-in .bts{animation-delay:.3s}
+@keyframes entra{from{opacity:.15;transform:translateY(18px)}}
+.seg{position:relative}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 16px)/3);border-radius:99px;background:var(--roxo);transform:translateX(calc(var(--i,0)*(100% + 4px)));transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.seg button{position:relative}
+.seg button[aria-pressed="true"]{background:none}
+.preco strong{display:inline-block}
+.troca{animation:rola .35s ease-out}
+@keyframes rola{from{opacity:0;transform:translateY(60%)}}
+.card{transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--roxo);transform:translateY(-4px)}
+.foto svg,.foto span{transition:transform .5s ease}
+.card:hover .foto svg{transform:translateY(-4px)}
+.card:hover .foto span{transform:scale(1.06)}
+details[open] p{animation:entra .3s ease-out}
 @media(min-width:820px){.hero-in{grid-template-columns:1.35fr 1fr}.divisa{display:block}.flut{left:auto}footer{padding-bottom:40px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.in{animation:none}.bt{transition:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.hero::after{display:none}html{scroll-behavior:auto}.in{animation:none}.bt{transition:none}}
 </style>
 <style>body{margin:0}</style>
 </head>
@@ -133,7 +160,9 @@ const PRECOS = { // trocar após fechamento: valores de exemplo em reais
   document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{
     periodo=b.dataset.p; nomeP=b.dataset.n;
     document.querySelectorAll("[data-p]").forEach(x=>x.setAttribute("aria-pressed",x===b));
+    b.parentNode.style.setProperty("--i",[...b.parentNode.children].indexOf(b));
     atualiza();
+    document.querySelectorAll("[data-s]").forEach(e=>{e.classList.remove("troca");void e.offsetWidth;e.classList.add("troca")});
   }));
   document.getElementById("maps").href=MAPS_URL;
   document.getElementById("num").textContent="(83) 00000-0000";
