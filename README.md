@@ -1,14 +1,16 @@
 # Divisa Motel — prévia do site
 
-Site one-page de prospecção (divisa PB/PE, região de Teixeira-PB). Não é o site oficial.
+Site de prospecção (divisa PB/PE, região de Teixeira-PB). Não é o site oficial.
 
-- `index.html`: o site completo. Abra no navegador ou hospede como arquivo estático.
-- `roteiro.md`: textos e regras usados para montar a prévia.
+Código adaptado de [LUNÉRA](https://github.com/Usman552/LUN-RA-Hotel-website), de Usman552, com autorização do autor informada pelo dono deste repositório.
 
-## Trocar após o fechamento (em `index.html`)
+## Rodar
 
-- `WHATSAPP`, `MAPS_URL` e `PRECOS` (bloco no início do `<body>`; hoje são valores de exemplo)
-- Número exibido no rodapé: `(83) 00000-0000`
-- Fotos oficiais no lugar dos fundos em gradiente das suítes, e a logo
-- Aviso de "Prévia demonstrativa" no topo
-- Meta `robots` com `noindex`
+    npm install
+    npm run dev
+
+## Trocar após o fechamento
+
+- `src/content/site.ts`: WhatsApp, número exibido, link do mapa e preços (hoje são exemplos)
+- `public/images/`: fundos em gradiente, a substituir pelas fotos oficiais
+- Aviso de prévia em `src/components/nav/Nav.tsx` e `robots` em `src/app/layout.tsx`
