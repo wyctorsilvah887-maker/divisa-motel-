@@ -1,5 +1,7 @@
 // Layout adaptado de nexodesupport/hotel-website-template (MIT, ver LICENSE-hotel-website-template)
 import { useState } from "react";
+import Cenas from "./Cenas.jsx";
+import useRevela from "./useRevela.js";
 import { MAPS_URL, PERIODOS, SUITES, WHATSAPP_EXIBIDO, waLink } from "./hotel.js";
 
 const nav = [["#suites", "Suítes"], ["#como-funciona", "Como funciona"], ["#localizacao", "Localização"]];
@@ -24,14 +26,15 @@ const externo = { target: "_blank", rel: "noopener" };
 
 function Titulo({ sobre, children }) {
   return (
-    <>
+    <div data-revela>
       <p className="text-sm uppercase tracking-[0.3em] text-highlight">{sobre}</p>
       <h2 className="mt-2 text-4xl sm:text-5xl">{children}</h2>
-    </>
+    </div>
   );
 }
 
 export default function App() {
+  useRevela();
   const [periodo, setPeriodo] = useState("2h");
   const nomePeriodo = PERIODOS.find(([id]) => id === periodo)[2];
 
@@ -53,19 +56,7 @@ export default function App() {
       </header>
 
       <main className="flex-1">
-        <section className="relative h-[88vh] min-h-[560px] overflow-hidden">
-          <div className="absolute inset-0" style={{ background: "radial-gradient(60% 55% at 75% 25%, #dc262688, transparent), radial-gradient(70% 60% at 25% 45%, #7c3aedaa, transparent), #1a1028" }} />
-          <div className="absolute inset-0" style={{ background: "var(--hero-overlay)" }} />
-          <div className="relative mx-auto flex h-full max-w-6xl flex-col justify-end px-6 pb-28 md:pb-20 text-primary-foreground">
-            <p className="text-sm uppercase tracking-[0.3em]">Teixeira · PB/PE</p>
-            <h1 className="mt-4 max-w-3xl text-5xl leading-tight sm:text-7xl">Sua parada na divisa, com total discrição</h1>
-            <p className="mt-4 max-w-xl opacity-85">Suítes confortáveis na divisa entre a Paraíba e Pernambuco, a poucos minutos de Teixeira. Reserve pelo WhatsApp, sem burocracia e sem exposição.</p>
-            <div className="mt-8 flex flex-wrap gap-4">
-              <a href={waLink()} {...externo} className="bg-accent px-6 py-3 text-accent-foreground uppercase tracking-widest text-sm">Reservar pelo WhatsApp</a>
-              <a href="#suites" className="border border-primary-foreground px-6 py-3 uppercase tracking-widest text-sm">Ver suítes e preços</a>
-            </div>
-          </div>
-        </section>
+        <Cenas />
 
         <section id="suites" className="mx-auto max-w-6xl scroll-mt-20 px-6 py-24">
           <Titulo sobre="Suítes">Suítes e períodos</Titulo>
@@ -79,7 +70,8 @@ export default function App() {
           </div>
           <div className="mt-12 grid gap-8 md:grid-cols-3">
             {SUITES.map((s) => (
-              <a key={s.nome} href={waLink(`Olá! Quero reservar a ${s.nome} (${nomePeriodo}). Está disponível?`)} {...externo} className="group flex flex-col bg-card border">
+              <div key={s.nome} data-revela className="flex">
+              <a href={waLink(`Olá! Quero reservar a ${s.nome} (${nomePeriodo}). Está disponível?`)} {...externo} className="group flex flex-1 flex-col bg-card border transition-[translate,border-color] duration-500 hover:-translate-y-1 hover:border-highlight">
                 <div className="overflow-hidden">
                   <div style={{ background: s.fundo }} className="flex aspect-[4/3] w-full items-center justify-center font-display text-3xl italic transition-transform duration-700 group-hover:scale-105">{s.nome}</div>
                 </div>
@@ -91,6 +83,7 @@ export default function App() {
                   <span className="mt-4 bg-primary py-3 text-center text-sm uppercase tracking-widest text-primary-foreground">Reservar esta suíte</span>
                 </div>
               </a>
+              </div>
             ))}
           </div>
         </section>
@@ -98,7 +91,7 @@ export default function App() {
         <section className="bg-secondary">
           <div className="mx-auto grid max-w-6xl gap-10 px-6 py-20 sm:grid-cols-2 lg:grid-cols-4">
             {perks.map(([t, d]) => (
-              <div key={t} className="border-t border-accent pt-4">
+              <div key={t} data-revela className="border-t border-accent pt-4">
                 <h3 className="text-2xl">{t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{d}</p>
               </div>
@@ -110,7 +103,7 @@ export default function App() {
           <Titulo sobre="Passo a passo">Como funciona</Titulo>
           <div className="mt-12 grid gap-10 md:grid-cols-3">
             {passos.map(([t, d]) => (
-              <div key={t} className="border-t border-accent pt-4">
+              <div key={t} data-revela className="border-t border-accent pt-4">
                 <h3 className="text-2xl">{t}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{d}</p>
               </div>
@@ -121,7 +114,7 @@ export default function App() {
         <section id="localizacao" className="scroll-mt-20 bg-secondary">
           <div className="mx-auto max-w-3xl px-6 py-24">
             <Titulo sobre="Teixeira · PB">Localização</Titulo>
-            <p className="mt-8 text-lg leading-relaxed">Na divisa entre a Paraíba e Pernambuco, próximo a Teixeira-PB.</p>
+            <p data-revela className="mt-8 text-lg leading-relaxed">Na divisa entre a Paraíba e Pernambuco, próximo a Teixeira-PB.</p>
             <a href={MAPS_URL} {...externo} className="mt-8 inline-block bg-primary px-6 py-3 text-sm uppercase tracking-widest text-primary-foreground">Como chegar</a>
           </div>
         </section>
@@ -130,7 +123,7 @@ export default function App() {
           <Titulo sobre="Dúvidas">Perguntas frequentes</Titulo>
           <div className="mt-10">
             {faq.map(([q, a]) => (
-              <details key={q} className="border-b">
+              <details key={q} data-revela className="border-b">
                 <summary className="cursor-pointer py-5 font-display text-2xl">{q}</summary>
                 <p className="pb-5 text-muted-foreground">{a}</p>
               </details>
